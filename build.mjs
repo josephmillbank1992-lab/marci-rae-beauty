@@ -1,11 +1,29 @@
 
-import { copyFile, mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readdir, writeFile } from "node:fs/promises";
 import { fresha, hours, instagram, photos, treatments } from "./content.mjs";
 
 const booking = new URL(process.env.BOOKING_URL || fresha + "/booking");
 if (booking.protocol !== "https:" || booking.username || booking.password) {
   throw new Error("BOOKING_URL must be a public HTTPS booking link.");
 }
+
+const photoFiles = new Map([
+  ["founder", "marci-portrait.webp"],
+  ["about", "marci-sage-blazer.webp"],
+  ["salon", "salon-branding.webp"],
+  ["logo", "marci-rae-logo.webp"],
+  ["training", "one-to-one-training.webp"],
+  ["hands", "hands-on-treatment.webp"],
+  ["lash", "lash-lift.webp"],
+  ["brow", "brow-lamination.webp"],
+  ["package", "lash-and-brow-package.webp"],
+]);
+const suppliedFiles = new Set(await readdir("assets").catch(error => {
+  if (error.code === "ENOENT") return [];
+  throw error;
+}));
+const availablePhotos = new Map([...photoFiles].filter(([, file]) => suppliedFiles.has(file)));
+const photo = (key) => availablePhotos.has(key) ? "assets/" + availablePhotos.get(key) : photos[key];
 
 const escape = (value) => String(value).replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -14,7 +32,7 @@ const link = (url, label, style = "") =>
   '<a' + (style ? ' class="' + style + '"' : '') + ' href="' + escape(url) + '">' + label + '</a>';
 const book = (label = "Book now") => link(booking.href, label, "button");
 const image = (key, alt, priority = false) =>
-  '<img src="' + escape(photos[key]) + '" alt="' + escape(alt) + '" ' +
+  '<img src="' + escape(photo(key)) + '" alt="' + escape(alt) + '" ' +
   (priority ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
 const nav = [["index.html", "Home"], ["treatments.html", "Treatments & prices"], ["about.html", "About & contact"]];
 
@@ -26,19 +44,33 @@ function layout(file, title, description, body) {
     '<title>' + escape(title) + '</title><meta name="description" content="' + escape(description) + '">' +
     '<link rel="stylesheet" href="site.css"></head><body>' +
     '<a class="skip" href="#content">Skip to content</a><header class="top"><div class="wrap header">' +
-    '<a class="wordmark" href="index.html">MARCI RAE<small>BEAUTY</small></a>' +
+    '<a class="wordmark" href="index.html">' +
+    (availablePhotos.has("logo") ? image("logo", "Marci Rae Beauty") : 'MARCI RAE<small>BEAUTY</small>') +
+    '</a>' +
     '<nav aria-label="Main navigation">' + navigation + '</nav>' + book() + '</div></header>' +
     '<main id="content">' + body + '</main><footer><div class="wrap foot"><div>Marci Rae Beauty<br>Mackworth, Derby</div>' +
     '<div class="actions">' + link("treatments.html#booking-policies", "Booking policies") +
     link(instagram, "Instagram") + '</div></div></footer></body></html>\n';
 }
 
+const results = [
+  ["lash", "Lifted natural lashes", "A close-up of lifted natural lashes", "#lashes"],
+  ["brow", "Defined brows", "A close-up of brushed and defined brows", "#brows"],
+  ["package", "Lashes and brows together", "A client’s lifted lashes and styled brows", "#packages"],
+].filter(([key]) => availablePhotos.has(key));
+const resultGallery = results.length ? '<section class="section wrap" id="results">' +
+  '<div class="section-head"><h2>Lash & brow results</h2>' + link(instagram, "More on Instagram") + '</div>' +
+  '<div class="photo-gallery">' + results.map(([key, caption, alt, target]) =>
+    '<figure>' + image(key, alt) + '<figcaption>' + link(target, caption) + '</figcaption></figure>'
+  ).join("") + '</div></section>' : "";
 const home =
-  '<div class="wrap hero"><div class="hero-text"><p class="kicker">Lash & brow studio · Mackworth, Derby</p>' +
+  '<div class="wrap hero"><div class="hero-text"><p class="kicker">Lash & brow studio � Mackworth, Derby</p>' +
   '<h1>Natural lashes.<br><em>Beautiful brows.</em></h1>' +
   '<p>Tailored lash and brow treatments with Marci, in a calm home salon where you can take a little time for yourself.</p>' +
   '<div class="actions">' + book() + link("treatments.html", "Explore treatments") + '</div></div>' +
-  '<figure>' + image("salon", "The treatment room at Marci Rae Beauty", true) + '</figure></div>' +
+  '<figure class="hero-photo">' + (availablePhotos.has("founder") ?
+    image("founder", "Marci, founder of Marci Rae Beauty", true) :
+    image("salon", "The treatment room at Marci Rae Beauty", true)) + '</figure></div>' +
   '<div class="band"><div class="wrap"><span>Over four years in beauty</span><span>Free on-site parking</span>' +
   link(fresha + "#reviews", "Read reviews on Fresha") + '</div></div>' +
   '<section class="section wrap"><div class="section-head"><div class="stack"><p class="kicker">The treatment menu</p><h2>Brows, lashes & packages</h2></div>' +
@@ -49,25 +81,33 @@ const home =
   link("treatments.html#lashes", "Lash treatments") + '</article>' +
   '<article class="card"><h3>Lash & brow packages</h3><p>Pair your favourite lash and brow treatments in a single visit.</p>' +
   link("treatments.html#packages", "View packages") + '</article></div></section>' +
-  '<section class="section feature"><div class="wrap split"><figure>' + image("treatment", "Lash treatment in progress") +
+  '<section class="section feature"><div class="wrap split"><figure>' + (availablePhotos.has("salon") ?
+    image("salon", "Marci Rae Beauty branding inside the salon") : image("treatment", "Lash treatment in progress")) +
   '</figure><div class="stack"><p class="kicker">Meet Marci</p><h2>A little time for yourself</h2>' +
   '<p>I’m Marci, the face behind Marci Rae Beauty. I specialise in natural lash and brow enhancements and tailor each appointment to you.</p>' +
-  link("about.html", "More about Marci", "button secondary") + '</div></div></section>';
+  '<div class="actions">' + link("about.html", "More about Marci", "button secondary") +
+  link("about.html#training", "Explore 1-to-1 training") + '</div></div></div></section>';
 
 const keys = ["brows", "lashes", "packages", "patch-tests"];
 const menus = treatments.map(([category, items], index) =>
   '<section id="' + keys[index] + '"><h2>' + escape(category) + '</h2><ul class="menu">' +
   items.map(([name, price, duration]) => '<li><span>' + escape(name) +
     (duration ? '<small>' + escape(duration) + '</small>' : '') + '</span><strong>' +
-    (price ? '£' + price : 'Free') + '</strong></li>').join("") + '</ul></section>').join("");
+    (price ? '�' + price : 'Free') + '</strong></li>').join("") + '</ul></section>').join("");
 
 const treatmentPage =
   '<section class="intro"><div class="wrap stack"><p class="kicker">Marci Rae Beauty</p><h1>Treatments & prices</h1>' +
   '<p>Explore popular treatments below. The booking menu has the complete list, with prices, timings and available appointments.</p>' + book("See full menu & book") + '</div></section>' +
-  '<div class="wrap section services">' + menus + '</div>' +
+  '<div class="wrap section services">' + menus + '</div>' + resultGallery +
+  '<section class="section first-visit"><div class="wrap split"><div class="stack"><h2>Planning your first visit?</h2>' +
+  '<p>Check whether your treatment needs a patch test before choosing your appointment. If you’re unsure which service to choose, start with a free consultation and patch test.</p>' +
+  '<div class="actions">' + link("#patch-tests", "See patch-test options", "button secondary") +
+  link("#booking-policies", "Read booking policies") + '</div></div>' +
+  (availablePhotos.has("hands") ? '<figure>' + image("hands", "Lash treatment in progress at Marci Rae Beauty") + '</figure>' : '') +
+  '</div></section>' +
   '<section class="section feature" id="booking-policies"><div class="wrap policies stack"><h2>Booking policies</h2>' +
   '<details open><summary>Patch testing</summary><p>Book a patch test at least 24 hours before a Korean lash lift, brow lamination or any treatment that includes tint. If you’ve had the treatment elsewhere, you’ll still need a patch test with Marci. Patch testing for extensions is optional and can be requested by message. If you miss a required patch test, the cancellation policy applies to your treatment booking.</p></details>' +
-  '<details><summary>Deposits, changes & cancellations</summary><p>Single treatments require a £10 deposit and packages require a 50% deposit. Patch tests and consultations with a patch test are free. The remaining treatment balance is due by cash or bank transfer on the day.</p>' +
+  '<details><summary>Deposits, changes & cancellations</summary><p>Single treatments require a �10 deposit and packages require a 50% deposit. Patch tests and consultations with a patch test are free. The remaining treatment balance is due by cash or bank transfer on the day.</p>' +
   '<p>Give at least 48 hours’ notice to reschedule and keep your deposit. Deposits can be transferred to a new appointment within 30 days. Changes or cancellations with less than 48 hours’ notice forfeit the deposit. Cancellations with less than 24 hours’ notice and missed appointments are subject to Marci’s full treatment charge. Please contact Marci if you need to change or cancel.</p></details>' +
   '<details><summary>Infills & getting ready</summary><p>Marci infills her own lash work. If you have extensions from another technician, book a removal and a full set. If less than half your extensions remain, the appointment is treated as a full set. Please arrive with clean lashes and an eye area free of makeup, mascara and lash glue.</p></details>' +
   '<details><summary>Arrival, lateness & treatment concerns</summary><p>The salon is in Mackworth, Derby. Your private booking confirmation will include the address and parking instructions. Please message Marci when you arrive and leave neighbouring driveways clear. If you’re over 10 minutes late, Marci may need to cancel and the full treatment cost may be due. Please raise any treatment concerns with Marci within 48 hours so she can help.</p></details></div></section>';
@@ -76,13 +116,14 @@ const about =
   '<section class="section wrap split"><div class="stack"><p class="kicker">About Marci Rae Beauty</p><h1>Hi, I’m Marci.</h1>' +
   '<p>I specialise in natural lash and brow enhancements, with a focus on healthy results. I’ve worked in beauty for over four years and now teach other artists how to refine their techniques and grow their businesses.</p>' +
   '<p>My home salon in Mackworth is a calm space to take a moment for yourself. I tailor each appointment around your features and the result you’re after.</p>' +
-  book("Book a treatment") + '</div><figure class="portrait">' + image("marci", "Marci, owner of Marci Rae Beauty", true) + '</figure></section>' +
-  '<section class="section feature" id="training"><div class="wrap split"><figure>' + image("treatment", "Hands-on lash treatment at Marci Rae Beauty") +
+  book("Book a treatment") + '</div><figure class="portrait">' + image(availablePhotos.has("about") ? "about" : "marci", "Marci, owner of Marci Rae Beauty", true) + '</figure></section>' +
+  '<section class="section feature" id="training"><div class="wrap split"><figure>' + (availablePhotos.has("training") ? image("training", "Marci discussing a training workbook with a student") :
+    image("treatment", "Hands-on lash treatment at Marci Rae Beauty")) +
   '</figure><div class="stack"><p class="kicker">For lash & brow artists</p><h2>1-to-1 training</h2>' +
   '<p>Want to advance your techniques or build confidence in your beauty business? Message me on Instagram to discuss training and availability.</p>' +
   link(instagram, "Enquire on Instagram", "button") + '</div></div></section>' +
   '<section class="section wrap split"><div class="stack"><h2>Contact & find me</h2>' +
-  '<p>Mackworth, Derby · Free on-site parking. I’ll send the exact address and arrival instructions with your booking confirmation.</p>' +
+  '<p>Mackworth, Derby � Free on-site parking. I’ll send the exact address and arrival instructions with your booking confirmation.</p>' +
   '<div class="actions">' + link("tel:+447470020525", "07470 020525") +
   link("mailto:marcicook01@gmail.com", "Email Marci") + '</div></div><div class="stack"><h3>Opening hours</h3><dl class="hours">' +
   hours.map(([day, time]) => '<div><dt>' + escape(day) + '</dt><dd>' + escape(time) + '</dd></div>').join("") +
@@ -98,3 +139,8 @@ await mkdir("dist", { recursive: true });
 await Promise.all(pages.map(([file, title, description, body]) =>
   writeFile("dist/" + file, layout(file, title, description, body))));
 await copyFile("site.css", "dist/site.css");
+if (availablePhotos.size) {
+  await mkdir("dist/assets", { recursive: true });
+  await Promise.all([...availablePhotos.values()].map(file =>
+    copyFile("assets/" + file, "dist/assets/" + file)));
+}
