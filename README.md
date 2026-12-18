@@ -18,6 +18,7 @@ Place approved WebP photos in `assets/`. The build uses the slots below when the
 | `salon-branding.webp` | Home studio section |
 | `marci-rae-logo.webp` | Header |
 | `one-to-one-training.webp` | About training section |
+| `training-graduate.webp` | About training section, student photo |
 | `hands-on-treatment.webp` | First-visit section |
 | `lash-lift.webp` | Treatment results |
 | `brow-lamination.webp` | Treatment results |
@@ -29,7 +30,7 @@ Run `npm run build` and publish `dist`. Set the build-time `BOOKING_URL` to the 
 
 Configure the client on the existing booking platform. Use Europe/London, the treatment hours on the site and Friday to Sunday reserved for training by enquiry. Use Fresha's full verified menu for the service catalogue. Set a three-calendar-month booking window, a 12-hour general cutoff and no extra treatment buffers. Provide owner-controlled time blocks for lunch and time off. Compare available-slot ordering with the gap-reduction behaviour Marci uses in Fresha.
 
-Set the single appointment deposit to �10 and the package deposit to 50%. Patch Test and Consultation & Patch Test are free. Show the cash or bank transfer balance instructions, require an explicit acknowledgement of the booking policy and record its version with the booking. Configure self-service rescheduling with at least 48 hours' notice and check how the 30-day deposit transfer window is measured. Confirm the treatment of existing deposits on late cancellation or no-show before enabling collection or rebooking restrictions.
+Set the single appointment deposit to £10 and the package deposit to 50%. Patch Test and Consultation & Patch Test are free. Show the cash or bank transfer balance instructions, require an explicit acknowledgement of the booking policy and record its version with the booking. Configure self-service rescheduling with at least 48 hours' notice and check how the 30-day deposit transfer window is measured. Confirm the treatment of existing deposits on late cancellation or no-show before enabling collection or rebooking restrictions.
 
 Configure patch-test requirements from the service catalogue. Confirm how prior tests are verified and how to handle the overlap between the 24-hour patch-test window and the 12-hour general booking cutoff. Rebuild the consultation form within the booking platform for Marci's approval, including the signature and corrected patch-test wording. Keep health responses in the booking platform's private storage.
 

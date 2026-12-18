@@ -13,6 +13,7 @@ const photoFiles = new Map([
   ["salon", "salon-branding.webp"],
   ["logo", "marci-rae-logo.webp"],
   ["training", "one-to-one-training.webp"],
+  ["graduate", "training-graduate.webp"],
   ["hands", "hands-on-treatment.webp"],
   ["lash", "lash-lift.webp"],
   ["brow", "brow-lamination.webp"],
@@ -64,7 +65,7 @@ const resultGallery = results.length ? '<section class="section wrap" id="result
     '<figure>' + image(key, alt) + '<figcaption>' + link(target, caption) + '</figcaption></figure>'
   ).join("") + '</div></section>' : "";
 const home =
-  '<div class="wrap hero"><div class="hero-text"><p class="kicker">Lash & brow studio � Mackworth, Derby</p>' +
+  '<div class="wrap hero"><div class="hero-text"><p class="kicker">Lash & brow studio · Mackworth, Derby</p>' +
   '<h1>Natural lashes.<br><em>Beautiful brows.</em></h1>' +
   '<p>Tailored lash and brow treatments with Marci, in a calm home salon where you can take a little time for yourself.</p>' +
   '<div class="actions">' + book() + link("treatments.html", "Explore treatments") + '</div></div>' +
@@ -93,7 +94,7 @@ const menus = treatments.map(([category, items], index) =>
   '<section id="' + keys[index] + '"><h2>' + escape(category) + '</h2><ul class="menu">' +
   items.map(([name, price, duration]) => '<li><span>' + escape(name) +
     (duration ? '<small>' + escape(duration) + '</small>' : '') + '</span><strong>' +
-    (price ? '�' + price : 'Free') + '</strong></li>').join("") + '</ul></section>').join("");
+    (price ? '£' + price : 'Free') + '</strong></li>').join("") + '</ul></section>').join("");
 
 const treatmentPage =
   '<section class="intro"><div class="wrap stack"><p class="kicker">Marci Rae Beauty</p><h1>Treatments & prices</h1>' +
@@ -107,7 +108,7 @@ const treatmentPage =
   '</div></section>' +
   '<section class="section feature" id="booking-policies"><div class="wrap policies stack"><h2>Booking policies</h2>' +
   '<details open><summary>Patch testing</summary><p>Book a patch test at least 24 hours before a Korean lash lift, brow lamination or any treatment that includes tint. If you’ve had the treatment elsewhere, you’ll still need a patch test with Marci. Patch testing for extensions is optional and can be requested by message. If you miss a required patch test, the cancellation policy applies to your treatment booking.</p></details>' +
-  '<details><summary>Deposits, changes & cancellations</summary><p>Single treatments require a �10 deposit and packages require a 50% deposit. Patch tests and consultations with a patch test are free. The remaining treatment balance is due by cash or bank transfer on the day.</p>' +
+  '<details><summary>Deposits, changes & cancellations</summary><p>Single treatments require a £10 deposit and packages require a 50% deposit. Patch tests and consultations with a patch test are free. The remaining treatment balance is due by cash or bank transfer on the day.</p>' +
   '<p>Give at least 48 hours’ notice to reschedule and keep your deposit. Deposits can be transferred to a new appointment within 30 days. Changes or cancellations with less than 48 hours’ notice forfeit the deposit. Cancellations with less than 24 hours’ notice and missed appointments are subject to Marci’s full treatment charge. Please contact Marci if you need to change or cancel.</p></details>' +
   '<details><summary>Infills & getting ready</summary><p>Marci infills her own lash work. If you have extensions from another technician, book a removal and a full set. If less than half your extensions remain, the appointment is treated as a full set. Please arrive with clean lashes and an eye area free of makeup, mascara and lash glue.</p></details>' +
   '<details><summary>Arrival, lateness & treatment concerns</summary><p>The salon is in Mackworth, Derby. Your private booking confirmation will include the address and parking instructions. Please message Marci when you arrive and leave neighbouring driveways clear. If you’re over 10 minutes late, Marci may need to cancel and the full treatment cost may be due. Please raise any treatment concerns with Marci within 48 hours so she can help.</p></details></div></section>';
@@ -117,13 +118,13 @@ const about =
   '<p>I specialise in natural lash and brow enhancements, with a focus on healthy results. I’ve worked in beauty for over four years and now teach other artists how to refine their techniques and grow their businesses.</p>' +
   '<p>My home salon in Mackworth is a calm space to take a moment for yourself. I tailor each appointment around your features and the result you’re after.</p>' +
   book("Book a treatment") + '</div><figure class="portrait">' + image(availablePhotos.has("about") ? "about" : "marci", "Marci, owner of Marci Rae Beauty", true) + '</figure></section>' +
-  '<section class="section feature" id="training"><div class="wrap split"><figure>' + (availablePhotos.has("training") ? image("training", "Marci discussing a training workbook with a student") :
+  '<section class="section feature" id="training"><div class="wrap split"><div class="training-photos"><figure>' + (availablePhotos.has("training") ? image("training", "Marci discussing a training workbook with a student") :
     image("treatment", "Hands-on lash treatment at Marci Rae Beauty")) +
-  '</figure><div class="stack"><p class="kicker">For lash & brow artists</p><h2>1-to-1 training</h2>' +
+  '</figure>' + (availablePhotos.has("graduate") ? '<figure>' + image("graduate", "Training student holding a certificate and flowers at Marci Rae Beauty") + '</figure>' : '') + '</div><div class="stack"><p class="kicker">For lash & brow artists</p><h2>1-to-1 training</h2>' +
   '<p>Want to advance your techniques or build confidence in your beauty business? Message me on Instagram to discuss training and availability.</p>' +
   link(instagram, "Enquire on Instagram", "button") + '</div></div></section>' +
   '<section class="section wrap split"><div class="stack"><h2>Contact & find me</h2>' +
-  '<p>Mackworth, Derby � Free on-site parking. I’ll send the exact address and arrival instructions with your booking confirmation.</p>' +
+  '<p>Mackworth, Derby · Free on-site parking. I’ll send the exact address and arrival instructions with your booking confirmation.</p>' +
   '<div class="actions">' + link("tel:+447470020525", "07470 020525") +
   link("mailto:marcicook01@gmail.com", "Email Marci") + '</div></div><div class="stack"><h3>Opening hours</h3><dl class="hours">' +
   hours.map(([day, time]) => '<div><dt>' + escape(day) + '</dt><dd>' + escape(time) + '</dd></div>').join("") +

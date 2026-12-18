@@ -79,3 +79,10 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
 .photo-gallery img{width:100%;height:auto;aspect-ratio:4/4.5;object-position:center 48%}
 .photo-gallery figcaption{padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:800px){.hero figure{max-height:480px;width:100%;aspect-ratio:4/4.2}.card{min-height:0}.wordmark img{width:88px;height:55px}}
+.training-photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.training-photos figure{aspect-ratio:3/4}
+.training-photos figure:first-child img{object-position:45% center}
+.training-photos:has(> :only-child){grid-template-columns:1fr}
+.training-photos:has(> :only-child) figure{aspect-ratio:5/4}
+.hero figure img{object-position:center 67%}
+@media(max-width:380px){.header nav{font-size:.78rem;gap:8px}.wrap{width:calc(100% - 28px)}}
