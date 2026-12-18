@@ -1,0 +1,10 @@
+{
+  "name": "marci-rae-beauty",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "npm run build && node serve.mjs",
+    "check": "npm run build && node check.mjs"
+  }
+}
