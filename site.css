@@ -89,3 +89,32 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
 @media(max-width:380px){.header nav{font-size:.78rem;gap:8px}.wrap{width:calc(100% - 28px)}}
 
 @media(max-width:520px){.training-photos{grid-template-columns:1fr}.training-photos figure:nth-child(2){width:65%;justify-self:center}}
+
+/* Restrained editorial motion; content remains available without scripting. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in { from { opacity: .45; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes portrait-settle { from { transform: scale(1.055); } to { transform: scale(1); } }
+  .hero-text > *, .intro .stack > *, main > .split:first-child > .stack > * {
+    animation: rise-in .7s cubic-bezier(.2,.7,.2,1) backwards;
+    animation-delay: calc(var(--intro-order, 0) * 85ms);
+  }
+  .hero-text > :nth-child(2), .intro .stack > :nth-child(2), main > .split:first-child > .stack > :nth-child(2) { --intro-order: 1; }
+  .hero-text > :nth-child(3), .intro .stack > :nth-child(3), main > .split:first-child > .stack > :nth-child(3) { --intro-order: 2; }
+  .hero-text > :nth-child(4), .intro .stack > :nth-child(4), main > .split:first-child > .stack > :nth-child(4) { --intro-order: 3; }
+  .hero-photo img, .portrait img { animation: portrait-settle 1.35s cubic-bezier(.2,.7,.2,1) backwards; }
+  .motion-in { animation: rise-in .7s cubic-bezier(.2,.7,.2,1) backwards; animation-delay: var(--reveal-delay, 0ms); }
+  .button { transition: background-color .22s, color .22s, transform .22s, box-shadow .22s; }
+  nav a { transition: color .22s; }
+  .photo-gallery figure { overflow: hidden; }
+  .photo-gallery figcaption { position: relative; background: var(--cream); }
+  @media (hover: hover) and (pointer: fine) {
+    .card { transition: transform .3s, box-shadow .3s, border-color .3s; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px #34453312; border-color: #a8b6a1; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px #34453326; }
+    .photo-gallery img, .split figure img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .photo-gallery figure:hover img, .feature figure:hover img, .first-visit figure:hover img { transform: scale(1.035); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

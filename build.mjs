@@ -51,7 +51,7 @@ function layout(file, title, description, body) {
     '<nav aria-label="Main navigation">' + navigation + '</nav>' + book() + '</div></header>' +
     '<main id="content">' + body + '</main><footer><div class="wrap foot"><div>Marci Rae Beauty<br>Mackworth, Derby</div>' +
     '<div class="actions">' + link("treatments.html#booking-policies", "Booking policies") +
-    link(instagram, "Instagram") + '</div></div></footer></body></html>\n';
+    link(instagram, "Instagram") + '</div></div></footer><script>' + "(() => {\n  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n  const observer = new IntersectionObserver(entries => {\n    for (const entry of entries) {\n      if (!entry.isIntersecting) continue;\n      entry.target.classList.add('motion-in');\n      observer.unobserve(entry.target);\n    }\n  }, { threshold: 0.06 });\n  const targets = document.querySelectorAll('.section-head, .cards > .card, .services > section, .photo-gallery > figure, .feature .split > *, .first-visit .split > *, .policies > details, main > .split:not(:first-child) > *');\n  targets.forEach((el, i) => {\n    if (el.getBoundingClientRect().top < innerHeight * .85) return;\n    el.style.setProperty('--reveal-delay', (i % 3) * 65 + 'ms');\n    observer.observe(el);\n  });\n})();" + '</script></body></html>\n';
 }
 
 const results = [
