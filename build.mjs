@@ -153,5 +153,3 @@ if (availablePhotos.size) {
   await Promise.all([...availablePhotos.values()].map(file =>
     copyFile("assets/" + file, "dist/assets/" + file)));
 }
-
-await copyFile("responsive-check.html", "dist/responsive-check.html");
