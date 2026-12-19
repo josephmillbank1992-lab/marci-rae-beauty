@@ -93,7 +93,7 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
 /* Restrained editorial motion; content remains available without scripting. */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes rise-in { from { opacity: .45; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
-  @keyframes portrait-settle { from { transform: scale(1.055); } to { transform: scale(1); } }
+  @keyframes portrait-settle { from { opacity: .55; } to { opacity: 1; } }
   .hero-text > *, .intro .stack > *, main > .split:first-child > .stack > * {
     animation: rise-in .7s cubic-bezier(.2,.7,.2,1) backwards;
     animation-delay: calc(var(--intro-order, 0) * 85ms);
@@ -111,8 +111,8 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
     .card { transition: transform .3s, box-shadow .3s, border-color .3s; }
     .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px #34453312; border-color: #a8b6a1; }
     .button:hover { transform: translateY(-2px); box-shadow: 0 5px 14px #34453326; }
-    .photo-gallery img, .split figure img { transition: transform .55s cubic-bezier(.2,.7,.2,1); }
-    .photo-gallery figure:hover img, .feature figure:hover img, .first-visit figure:hover img { transform: scale(1.035); }
+    .photo-gallery img, .split figure img { transition: filter .4s ease; }
+    .photo-gallery figure:hover img, .feature figure:hover img, .first-visit figure:hover img { filter:brightness(1.035); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -147,8 +147,8 @@ h3 { font-size:clamp(1.5rem,2.2vw,2rem); letter-spacing:-.045em; }
 .feature .split figure { border-radius:0; }
 .intro { background:var(--sage); }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
-  .treatment-card .card-photo img { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
-  .treatment-card:hover .card-photo img { transform:scale(1.045); }
+  .treatment-card .card-photo img { transition:filter .4s ease; }
+  .treatment-card:hover .card-photo img { filter:brightness(1.035); }
 }
 @media(max-width:800px) {
   .header { min-height:0; padding:10px 0; }
@@ -164,4 +164,31 @@ h3 { font-size:clamp(1.5rem,2.2vw,2rem); letter-spacing:-.045em; }
 @media(max-width:380px) {
   .hero-text { padding-inline:18px; }
   .hero-text h1 { font-size:2.35rem; }
+}
+
+/* Preserve the actual composition of every client photograph.
+   Artwork sets the dimensions; containers never trim the image. */
+main img { object-fit:contain; object-position:center; }
+.hero { grid-template-columns:clamp(300px,34vw,505px) minmax(0,1fr); min-height:0; }
+.hero figure { align-self:center; aspect-ratio:auto; max-height:none; background:transparent; }
+.hero figure img { display:block; position:static; width:100%; height:auto; object-fit:contain; }
+.hero-text { align-self:stretch; min-width:0; }
+.hero-text h1 { max-width:16ch; }
+.treatment-card .card-photo { aspect-ratio:4/5; background:var(--paper); }
+.treatment-card .card-photo img { width:100%; height:100%; object-fit:contain; object-position:center; }
+.photo-gallery figure { background:var(--paper); }
+.photo-gallery img { width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; object-position:center; }
+.split figure, .split figure.portrait, .training-photos figure, .training-photos figure:first-child, .training-photos:has(> :only-child) figure {
+  aspect-ratio:auto; max-height:none; background:transparent;
+}
+.split figure img { width:100%; height:auto; object-fit:contain; object-position:center; }
+.split figure.portrait { width:min(100%,405px); justify-self:center; }
+.first-visit .split figure { width:min(100%,440px); justify-self:center; }
+.training-photos figure:nth-child(2) { align-self:center; }
+@media(max-width:800px) {
+  .hero { grid-template-columns:1fr; min-height:0; }
+  .hero figure { aspect-ratio:auto; max-height:none; }
+  .hero-text h1 { max-width:15ch; }
+  .treatment-card .card-photo { aspect-ratio:4/5; }
+  .photo-gallery img { aspect-ratio:4/5; }
 }

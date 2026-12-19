@@ -32,8 +32,16 @@ const escape = (value) => String(value).replace(/[&<>"']/g, char => ({
 const link = (url, label, style = "") =>
   '<a' + (style ? ' class="' + style + '"' : '') + ' href="' + escape(url) + '">' + label + '</a>';
 const book = (label = "Book now") => link(booking.href, label, "button");
+const photoDimensions = {
+  founder: [1066, 1600], about: [1200, 1600], salon: [1600, 1200],
+  logo: [1536, 1114], training: [1600, 1066], graduate: [1200, 1600],
+  hands: [1279, 1600], lash: [1228, 1536], brow: [1229, 1536], package: [1152, 1536],
+};
+const dimensions = key => availablePhotos.has(key) && photoDimensions[key]
+  ? 'width="' + photoDimensions[key][0] + '" height="' + photoDimensions[key][1] + '" '
+  : '';
 const image = (key, alt, priority = false) =>
-  '<img src="' + escape(photo(key)) + '" alt="' + escape(alt) + '" ' +
+  '<img src="' + escape(photo(key)) + '" alt="' + escape(alt) + '" ' + dimensions(key) +
   (priority ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">';
 const nav = [["index.html", "Home"], ["treatments.html", "Treatments & prices"], ["about.html", "About & contact"]];
 
@@ -145,3 +153,5 @@ if (availablePhotos.size) {
   await Promise.all([...availablePhotos.values()].map(file =>
     copyFile("assets/" + file, "dist/assets/" + file)));
 }
+
+await copyFile("responsive-check.html", "dist/responsive-check.html");
