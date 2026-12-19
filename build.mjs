@@ -10,10 +10,10 @@ if (booking.protocol !== "https:" || booking.username || booking.password) {
 const photoFiles = new Map([
   ["founder", "marci-portrait.webp"],
   ["about", "marci-sage-blazer.webp"],
-  ["salon", "salon-branding.webp"],
+  ["salon", "salon-exterior.webp"],
   ["logo", "marci-rae-logo.webp"],
   ["training", "one-to-one-training.webp"],
-  ["graduate", "training-graduate.webp"],
+  ["materials", "training-materials.webp"],
   ["hands", "hands-on-treatment.webp"],
   ["lash", "lash-lift.webp"],
   ["brow", "brow-lamination.webp"],
@@ -33,9 +33,9 @@ const link = (url, label, style = "") =>
   '<a' + (style ? ' class="' + style + '"' : '') + ' href="' + escape(url) + '">' + label + '</a>';
 const book = (label = "Book now") => link(booking.href, label, "button");
 const photoDimensions = {
-  founder: [1066, 1600], about: [1200, 1600], salon: [1600, 1200],
-  logo: [1536, 1114], training: [1600, 1066], graduate: [1200, 1600],
-  hands: [1279, 1600], lash: [1228, 1536], brow: [1229, 1536], package: [1152, 1536],
+  founder: [1066, 1600], about: [1200, 1600], salon: [1536, 1024],
+  logo: [1536, 1114], training: [1600, 1066], materials: [1229, 1536],
+  hands: [1025, 1536], lash: [1228, 1536], brow: [1229, 1536], package: [1152, 1536],
 };
 const dimensions = key => availablePhotos.has(key) && photoDimensions[key]
   ? 'width="' + photoDimensions[key][0] + '" height="' + photoDimensions[key][1] + '" '
@@ -59,7 +59,7 @@ function layout(file, title, description, body) {
     '<nav aria-label="Main navigation">' + navigation + '</nav>' + book() + '</div></header>' +
     '<main id="content">' + body + '</main><footer><div class="wrap foot"><div>Marci Rae Beauty<br>Mackworth, Derby</div>' +
     '<div class="actions">' + link("treatments.html#booking-policies", "Booking policies") +
-    link(instagram, "Instagram") + '</div></div></footer><script>' + "(() => {\n  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n  const observer = new IntersectionObserver(entries => {\n    for (const entry of entries) {\n      if (!entry.isIntersecting) continue;\n      entry.target.classList.add('motion-in');\n      observer.unobserve(entry.target);\n    }\n  }, { threshold: 0.06 });\n  const targets = document.querySelectorAll('.section-head, .cards > .card, .services > section, .photo-gallery > figure, .feature .split > *, .first-visit .split > *, .policies > details, main > .split:not(:first-child) > *');\n  targets.forEach((el, i) => {\n    if (el.getBoundingClientRect().top < innerHeight * .85) return;\n    el.style.setProperty('--reveal-delay', (i % 3) * 65 + 'ms');\n    observer.observe(el);\n  });\n})();" + '</script></body></html>\n';
+    link(instagram, "Instagram") + '</div></div></footer><script>' + "(() => {\n  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n  const observer = new IntersectionObserver(entries => {\n    for (const entry of entries) {\n      if (!entry.isIntersecting) continue;\n      entry.target.classList.add('motion-in');\n      observer.unobserve(entry.target);\n    }\n  }, { threshold: 0.06 });\n  const targets = document.querySelectorAll('.section-head, .cards > .card, .services > section, .photo-gallery > figure, .feature .split > *, .first-visit .split > *, .policies > details, .review-card, main > .split:not(:first-child) > *');\n  targets.forEach((el, i) => {\n    if (el.getBoundingClientRect().top < innerHeight * .85) return;\n    el.style.setProperty('--reveal-delay', (i % 3) * 65 + 'ms');\n    observer.observe(el);\n  });\n})();" + '</script></body></html>\n';
 }
 
 const results = [
@@ -73,7 +73,7 @@ const resultGallery = results.length ? '<section class="section wrap" id="result
     '<figure>' + image(key, alt) + '<figcaption>' + link(target, caption) + '</figcaption></figure>'
   ).join("") + '</div></section>' : "";
 const home =
-  '<div class="hero"><div class="hero-text"><p class="kicker">Lash & brow studio · Mackworth, Derby</p>' +
+  '<div class="hero"><div class="hero-text"><p class="kicker">Lash & brow salon · Mackworth, Derby</p>' +
   '<h1>Lashes &amp; brows,<br>tailored to you.</h1>' +
   '<p>Tailored lash and brow treatments with Marci, in a calm home salon where you can take a little time for yourself.</p>' +
   '<div class="actions">' + book() + link("treatments.html", "Explore treatments") + '</div></div>' +
@@ -91,7 +91,7 @@ const home =
   '<article class="card treatment-card">' + (availablePhotos.has("package") ? '<div class="card-photo">' + image("package", "Lash and brow results by Marci") + '</div>' : '') + '<div class="card-copy"><h3>Lash & brow packages</h3><p>Pair your favourite lash and brow treatments in a single visit.</p>' +
   link("treatments.html#packages", "View packages") + '</div></article></div></section>' +
   '<section class="section feature"><div class="wrap split"><figure>' + (availablePhotos.has("salon") ?
-    image("salon", "Marci Rae Beauty branding inside the salon") : image("treatment", "Lash treatment in progress")) +
+    image("salon", "Exterior of the Marci Rae Beauty salon") : image("treatment", "Lash treatment in progress")) +
   '</figure><div class="stack"><p class="kicker">Meet Marci</p><h2>A little time for yourself</h2>' +
   '<p>I’m Marci, the face behind Marci Rae Beauty. I specialise in natural lash and brow enhancements and tailor each appointment to you.</p>' +
   '<div class="actions">' + link("about.html", "More about Marci", "button secondary") +
@@ -104,15 +104,39 @@ const menus = treatments.map(([category, items], index) =>
     (duration ? '<small>' + escape(duration) + '</small>' : '') + '</span><strong>' +
     (price ? '£' + price : 'Free') + '</strong></li>').join("") + '</ul></section>').join("");
 
+const reviewCard = ({ quote, author, detail, stars = false }) =>
+  '<figure class="review-card">' +
+  (stars ? '<div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>' : '') +
+  '<blockquote>' + quote.map(p => '<p>' + escape(p) + '</p>').join("") +
+  '</blockquote><figcaption><strong>' + escape(author) + '</strong><span>' + escape(detail) +
+  '</span></figcaption></figure>';
+
+const treatmentReviews = '<section class="section wrap review-section" id="treatment-reviews">' +
+  '<div class="section-head"><h2>Kind words from clients</h2>' +
+  link(fresha + "#reviews", "Read more on Fresha") + '</div><div class="review-grid">' +
+  reviewCard({stars:true, author:"Farhaana A.", detail:"Fresha review · 22 May 2026", quote:[
+    "Second time visiting Marci and I honestly couldn’t recommend her enough 🤍 She’s so warm and welcoming, and instantly makes you feel comfortable. Her studio is so aesthetically pleasing, cosy, and relaxing. She really listens to what you want and always brings your vision to life perfectly with both lashes and brows. Such a lovely, chatty person who makes you feel more like a friend than a client — obsessed every time! Thank you 🤍x"
+  ]}) +
+  reviewCard({stars:true, author:"Nicolle D.", detail:"Fresha review · 30 April 2026", quote:[
+    "Marci was amazing! As a first time client travelling from far away and booking for my pre wedding treatments in the Derby area, she went above and beyond! My lashes and brows have never looked better and I feel so confident for my big day. She really listened to what I wanted and my lashes are perfect. So many little touches to make the experience special. Thank you! 🤍"
+  ]}) + '</div></section>';
+
+const trainingReview = '<div class="wrap training-review"><h3>What students say</h3>' +
+  reviewCard({author:"Masterclass student", detail:"Korean lash lift training", quote:[
+    "I just want to thank you for the masterclass yesterday as I now feel confident in offering Korean lash lifts as part of my services. You explained every step so well, answered every question and gave me all the tips and tricks which make such a difference.",
+    "You made me feel so comfortable and welcomed me with tea and flowers which was so cute!",
+    "I chose to come and do my masterclass with you as I have seen how much you have flourished since you started your business, your doing great and I wanted to know more about how you achieve your results ! 🤍 Xx"
+  ]}) + '</div>';
+
 const treatmentPage =
   '<section class="intro"><div class="wrap stack"><p class="kicker">Marci Rae Beauty</p><h1>Treatments & prices</h1>' +
   '<p>Explore popular treatments below. The booking menu has the complete list, with prices, timings and available appointments.</p>' + book("See full menu & book") + '</div></section>' +
-  '<div class="wrap section services">' + menus + '</div>' + resultGallery +
+  '<div class="wrap section services">' + menus + '</div>' + resultGallery + treatmentReviews +
   '<section class="section first-visit"><div class="wrap split"><div class="stack"><h2>Planning your first visit?</h2>' +
-  '<p>Check whether your treatment needs a patch test before choosing your appointment. If you’re unsure which service to choose, start with a free consultation and patch test.</p>' +
+  '<p>Check whether your treatment needs a patch test before choosing your appointment. If you’re unsure which service to choose, start with a free consultation (includes patch test).</p>' +
   '<div class="actions">' + link("#patch-tests", "See patch-test options", "button secondary") +
   link("#booking-policies", "Read booking policies") + '</div></div>' +
-  (availablePhotos.has("hands") ? '<figure>' + image("hands", "Lash treatment in progress at Marci Rae Beauty") + '</figure>' : '') +
+  (availablePhotos.has("hands") ? '<figure>' + image("hands", "Marci working on a client’s brows at the salon") + '</figure>' : '') +
   '</div></section>' +
   '<section class="section feature" id="booking-policies"><div class="wrap policies stack"><h2>Booking policies</h2>' +
   '<details open><summary>Patch testing</summary><p>Book a patch test at least 24 hours before a Korean lash lift, brow lamination or any treatment that includes tint. If you’ve had the treatment elsewhere, you’ll still need a patch test with Marci. Patch testing for extensions is optional and can be requested by message. If you miss a required patch test, the cancellation policy applies to your treatment booking.</p></details>' +
@@ -128,9 +152,9 @@ const about =
   book("Book a treatment") + '</div><figure class="portrait">' + image(availablePhotos.has("about") ? "about" : "marci", "Marci, owner of Marci Rae Beauty", true) + '</figure></section>' +
   '<section class="section feature" id="training"><div class="wrap split"><div class="training-photos"><figure>' + (availablePhotos.has("training") ? image("training", "Marci discussing a training workbook with a student") :
     image("treatment", "Hands-on lash treatment at Marci Rae Beauty")) +
-  '</figure>' + (availablePhotos.has("graduate") ? '<figure>' + image("graduate", "Training student holding a certificate and flowers at Marci Rae Beauty") + '</figure>' : '') + '</div><div class="stack"><p class="kicker">For lash & brow artists</p><h2>1-to-1 training</h2>' +
+  '</figure>' + (availablePhotos.has("materials") ? '<figure>' + image("materials", "Masterclass training materials, certificate, laptop and flowers") + '</figure>' : '') + '</div><div class="stack"><p class="kicker">For lash & brow artists</p><h2>1-to-1 training</h2>' +
   '<p>Want to advance your techniques or build confidence in your beauty business? Message me on Instagram to discuss training and availability.</p>' +
-  link(instagram, "Enquire on Instagram", "button") + '</div></div></section>' +
+  link(instagram, "Enquire on Instagram", "button") + '</div></div>' + trainingReview + '</section>' +
   '<section class="section wrap split"><div class="stack"><h2>Contact & find me</h2>' +
   '<p>Mackworth, Derby · Free on-site parking. I’ll send the exact address and arrival instructions with your booking confirmation.</p>' +
   '<div class="actions">' + link("tel:+447470020525", "07470 020525") +

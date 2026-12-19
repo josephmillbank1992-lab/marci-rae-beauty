@@ -25,7 +25,7 @@ export const treatments = [
   ]],
   ["Patch tests & consultations", [
     ["Patch Test", 0, ""],
-    ["Consultation & Patch Test", 0, ""],
+    ["Consultation (includes patch test)", 0, ""],
   ]],
 ];
 
