@@ -215,3 +215,20 @@ main img { object-fit:contain; object-position:center; }
   .wordmark:has(img) { width:108px; height:86px; flex-basis:108px; }
   .wordmark img { width:174px; height:auto; }
 }
+
+/* A continuous hero: the portrait merges softly into the sage copy area.
+   Keep the original image proportions and only fade its background edges. */
+.hero { position:relative; isolation:isolate; background:var(--sage); }
+.hero .hero-photo { position:relative; z-index:0; }
+.hero .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to right, transparent 83%, var(--sage) 100%); }
+.hero-text { position:relative; z-index:1; }
+@media(min-width:801px) {
+  .hero { grid-template-columns:clamp(300px,38vw,505px) minmax(0,1fr); }
+  .hero-text { margin-left:-40px; padding-left:clamp(54px,6vw,96px); }
+}
+@media(max-width:800px) {
+  .hero { grid-template-columns:minmax(0,1fr); }
+  .hero-text { padding-bottom:24px; }
+  .hero .hero-photo { margin-top:clamp(-150px,-28vw,-88px); align-self:start; }
+  .hero .hero-photo::after { background:linear-gradient(to bottom, var(--sage) 0%, var(--sage) 10%, transparent 31%); }
+}

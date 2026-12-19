@@ -80,7 +80,7 @@ const home =
   '<figure class="hero-photo">' + (availablePhotos.has("founder") ?
     image("founder", "Marci, founder of Marci Rae Beauty", true) :
     image("salon", "The treatment room at Marci Rae Beauty", true)) + '</figure></div>' +
-  '<div class="band"><div class="wrap"><span>Over four years in beauty</span><span>Free on-site parking</span>' +
+  '<div class="band"><div class="wrap"><span>Over 4 years in the beauty industry</span><span>Free on-site parking</span>' +
   link(fresha + "#reviews", "Read reviews on Fresha") + '</div></div>' +
   '<section class="section wrap"><div class="section-head"><div class="stack"><p class="kicker">The treatment menu</p><h2>Brows, lashes & packages</h2></div>' +
   link("treatments.html", "View prices & timings") + '</div><div class="cards">' +
@@ -147,7 +147,7 @@ const treatmentPage =
 
 const about =
   '<section class="section wrap split"><div class="stack"><p class="kicker">About Marci Rae Beauty</p><h1>Hi, I’m Marci.</h1>' +
-  '<p>I specialise in natural lash and brow enhancements, with a focus on healthy results. I’ve worked in beauty for over four years and now teach other artists how to refine their techniques and grow their businesses.</p>' +
+  '<p>I specialise in natural lash and brow enhancements, with a focus on healthy results. I’ve worked in the beauty industry for over 4 years and now teach other artists how to refine their techniques and grow their businesses.</p>' +
   '<p>My home salon in Mackworth is a calm space to take a moment for yourself. I tailor each appointment around your features and the result you’re after.</p>' +
   book("Book a treatment") + '</div><figure class="portrait">' + image(availablePhotos.has("about") ? "about" : "marci", "Marci, owner of Marci Rae Beauty", true) + '</figure></section>' +
   '<section class="section feature" id="training"><div class="wrap split"><div class="training-photos"><figure>' + (availablePhotos.has("training") ? image("training", "Marci discussing a training workbook with a student") :
