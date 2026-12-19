@@ -231,7 +231,7 @@ main img { object-fit:contain; object-position:center; }
 .hero-text .actions a:not(.button) { color:#fffdf8; }
 @media(max-width:800px) {
   .hero { min-height:0; }
-  .hero .hero-photo img { height:auto; width:100%; object-fit:contain; object-position:top center; }
+  .hero .hero-photo img { height:auto; width:100%; object-fit:contain; object-position:top center; -webkit-mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); mask-image:linear-gradient(to bottom,#000 82%,transparent 100%); }
   .hero .hero-photo::after { background:linear-gradient(to bottom,rgba(39,51,40,.10) 0%,rgba(39,51,40,.12) 22%,rgba(34,45,34,.62) 40%,rgba(30,42,32,.86) 64%,#303d30 98%); }
   .hero-text { justify-content:flex-end; padding:clamp(240px,72vw,520px) 24px 38px; max-width:100%; gap:18px; }
   .hero-text h1 { max-width:15ch; }
