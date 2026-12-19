@@ -65,8 +65,8 @@ const resultGallery = results.length ? '<section class="section wrap" id="result
     '<figure>' + image(key, alt) + '<figcaption>' + link(target, caption) + '</figcaption></figure>'
   ).join("") + '</div></section>' : "";
 const home =
-  '<div class="wrap hero"><div class="hero-text"><p class="kicker">Lash & brow studio · Mackworth, Derby</p>' +
-  '<h1>Natural lashes.<br><em>Beautiful brows.</em></h1>' +
+  '<div class="hero"><div class="hero-text"><p class="kicker">Lash & brow studio · Mackworth, Derby</p>' +
+  '<h1>Lashes &amp; brows,<br>tailored to you.</h1>' +
   '<p>Tailored lash and brow treatments with Marci, in a calm home salon where you can take a little time for yourself.</p>' +
   '<div class="actions">' + book() + link("treatments.html", "Explore treatments") + '</div></div>' +
   '<figure class="hero-photo">' + (availablePhotos.has("founder") ?
@@ -76,12 +76,12 @@ const home =
   link(fresha + "#reviews", "Read reviews on Fresha") + '</div></div>' +
   '<section class="section wrap"><div class="section-head"><div class="stack"><p class="kicker">The treatment menu</p><h2>Brows, lashes & packages</h2></div>' +
   link("treatments.html", "View prices & timings") + '</div><div class="cards">' +
-  '<article class="card"><h3>Brows</h3><p>From a simple wax and shape to hybrid tinting and brow lamination.</p>' +
-  link("treatments.html#brows", "Brow treatments") + '</article>' +
-  '<article class="card"><h3>Lashes</h3><p>Korean lash lifts, extensions and infills to suit the look you love.</p>' +
-  link("treatments.html#lashes", "Lash treatments") + '</article>' +
-  '<article class="card"><h3>Lash & brow packages</h3><p>Pair your favourite lash and brow treatments in a single visit.</p>' +
-  link("treatments.html#packages", "View packages") + '</article></div></section>' +
+  '<article class="card treatment-card">' + (availablePhotos.has("brow") ? '<div class="card-photo">' + image("brow", "Defined brows by Marci") + '</div>' : '') + '<div class="card-copy"><h3>Brows</h3><p>From a simple wax and shape to hybrid tinting and brow lamination.</p>' +
+  link("treatments.html#brows", "Brow treatments") + '</div></article>' +
+  '<article class="card treatment-card">' + (availablePhotos.has("lash") ? '<div class="card-photo">' + image("lash", "Lifted natural lashes by Marci") + '</div>' : '') + '<div class="card-copy"><h3>Lashes</h3><p>Korean lash lifts, extensions and infills to suit the look you love.</p>' +
+  link("treatments.html#lashes", "Lash treatments") + '</div></article>' +
+  '<article class="card treatment-card">' + (availablePhotos.has("package") ? '<div class="card-photo">' + image("package", "Lash and brow results by Marci") + '</div>' : '') + '<div class="card-copy"><h3>Lash & brow packages</h3><p>Pair your favourite lash and brow treatments in a single visit.</p>' +
+  link("treatments.html#packages", "View packages") + '</div></article></div></section>' +
   '<section class="section feature"><div class="wrap split"><figure>' + (availablePhotos.has("salon") ?
     image("salon", "Marci Rae Beauty branding inside the salon") : image("treatment", "Lash treatment in progress")) +
   '</figure><div class="stack"><p class="kicker">Meet Marci</p><h2>A little time for yourself</h2>' +

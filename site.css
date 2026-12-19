@@ -68,7 +68,7 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
 .wordmark:has(img){display:block}
 .wordmark img{width:104px;height:64px;object-fit:contain}
 .hero{min-height:0}
-.hero figure{min-height:0;aspect-ratio:4/4.65;border-radius:48% 48% 0 0;align-self:end}
+.hero figure{min-height:0;aspect-ratio:4/4.65;border-radius:0;align-self:end}
 .hero figure img{object-position:center 53%}
 .hero-text h1{font-size:clamp(3.05rem,6.5vw,6.8rem)}
 .hero-text>p:not(.kicker){font-size:clamp(1rem,1.6vw,1.2rem)}
@@ -117,4 +117,51 @@ footer{background:var(--olive);color:var(--paper);padding-block:32px}
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Marci's own clean studio identity: square edges, a full-bleed portrait,
+   stronger olive contrast and a photographic treatment menu. */
+:root { --cream:#f8f6f0; --paper:#fdfcf8; --sage:#dce1d0; --olive:#344533; --line:#c6cebc; }
+h1,h2,h3 { font-family:var(--sans); font-weight:460; letter-spacing:-.055em; line-height:1.08; }
+h1 { font-size:clamp(3rem,5.4vw,5.8rem); }
+h2 { font-size:clamp(2rem,3.5vw,3.35rem); }
+h3 { font-size:clamp(1.5rem,2.2vw,2rem); letter-spacing:-.045em; }
+.wordmark img { width:134px;height:76px; }
+.header { min-height:98px; }
+.button { border-radius:4px; padding-inline:1.35rem; }
+.hero { display:grid;grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr);grid-template-areas:"photo copy";background:var(--sage); min-height:clamp(550px,48vw,740px); }
+.hero-text { grid-area:copy; padding:clamp(38px,6vw,96px); align-self:stretch; gap:22px; }
+.hero-text h1 { font-size:clamp(2.9rem,5.15vw,5.7rem); line-height:1.06; max-width:12ch; }
+.hero-text>p:not(.kicker) { max-width:38ch; }
+.hero-text .kicker { letter-spacing:.15em; }
+.hero figure { grid-area:photo; align-self:stretch; width:100%; margin:0; min-height:0; max-height:none; aspect-ratio:auto; border-radius:0; position:relative; overflow:hidden; background:#dddcd4; }
+.hero figure img { position:absolute; inset:0; object-position:center 67%; }
+.hero .actions a:not(.button) { font-weight:580; }
+.band { background:var(--olive); color:var(--paper); border:0; }
+.band .wrap { padding-block:18px; }
+.treatment-card { padding:0; gap:0; min-width:0; overflow:hidden; border-color:var(--line); }
+.treatment-card .card-photo { aspect-ratio:5/3; overflow:hidden; background:var(--sage); }
+.treatment-card .card-photo img { object-position:center 44%; }
+.card-copy { display:flex; flex:1; flex-direction:column; gap:12px; padding:clamp(20px,2.4vw,34px); }
+.card-copy a { margin-top:auto; font-weight:580; }
+.feature .split figure { border-radius:0; }
+.intro { background:var(--sage); }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+  .treatment-card .card-photo img { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+  .treatment-card:hover .card-photo img { transform:scale(1.045); }
+}
+@media(max-width:800px) {
+  .header { min-height:0; padding:10px 0; }
+  .wordmark img { width:103px; height:60px; }
+  .hero { grid-template-columns:1fr; grid-template-areas:"copy" "photo"; min-height:0; }
+  .hero-text { padding:42px 24px 38px; gap:18px; }
+  .hero-text h1 { font-size:clamp(2.5rem,9vw,4.4rem); max-width:15ch; }
+  .hero figure { aspect-ratio:4/4.5; max-height:560px; }
+  .hero figure img { object-position:center 65%; }
+  .band .wrap { gap:.5rem 1rem; }
+  .treatment-card .card-photo { aspect-ratio:5/3; }
+}
+@media(max-width:380px) {
+  .hero-text { padding-inline:18px; }
+  .hero-text h1 { font-size:2.35rem; }
 }
