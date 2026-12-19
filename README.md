@@ -16,7 +16,7 @@ Place approved WebP photos in `assets/`. The build uses the slots below when the
 | `marci-portrait.webp` | Home hero |
 | `marci-sage-blazer.webp` | About portrait |
 | `salon-exterior.webp` | Home salon section |
-| `marci-rae-logo.webp` | Header |
+| `marci-rae-logo.png` | Header |
 | `one-to-one-training.webp` | About training section |
 | `training-materials.webp` | About training section, course materials |
 | `hands-on-treatment.webp` | First-visit section |

@@ -207,13 +207,12 @@ main img { object-fit:contain; object-position:center; }
 .training-review .review-card { max-width:850px; }
 @media(max-width:800px) { .review-grid { grid-template-columns:1fr; } }
 
-/* Marci's original line-art logo: blend the neutral source background into
-   the header and trim only the empty space surrounding the artwork. */
-.wordmark:has(img) { position:relative; width:120px; height:96px; flex:0 0 120px; overflow:hidden; mix-blend-mode:multiply; }
-.wordmark img { position:absolute; top:50%; left:50%; width:192px; height:auto; max-width:none; transform:translate(-50%,-50%); filter:grayscale(1) brightness(1.18); object-fit:contain; }
+/* Original line-art logo, with a genuine transparent PNG background. */
+.wordmark:has(img) { display:flex; align-items:center; justify-content:center; width:120px; height:96px; flex:0 0 120px; }
+.wordmark img { position:static; width:auto; height:86px; max-width:100%; object-fit:contain; }
 @media(max-width:800px) {
   .wordmark:has(img) { width:108px; height:86px; flex-basis:108px; }
-  .wordmark img { width:174px; height:auto; }
+  .wordmark img { height:78px; width:auto; }
 }
 
 /* A photographic hero: the copy is layered over the image itself.

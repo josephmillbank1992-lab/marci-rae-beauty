@@ -11,7 +11,7 @@ const photoFiles = new Map([
   ["founder", "marci-portrait.webp"],
   ["about", "marci-sage-blazer.webp"],
   ["salon", "salon-exterior.webp"],
-  ["logo", "marci-rae-logo.webp"],
+  ["logo", "marci-rae-logo.png"],
   ["training", "one-to-one-training.webp"],
   ["materials", "training-materials.webp"],
   ["hands", "hands-on-treatment.webp"],
@@ -34,7 +34,7 @@ const link = (url, label, style = "") =>
 const book = (label = "Book now") => link(booking.href, label, "button");
 const photoDimensions = {
   founder: [1066, 1600], about: [1200, 1600], salon: [1536, 1024],
-  logo: [1536, 1114], training: [1600, 1066], materials: [1229, 1536],
+  logo: [803, 744], training: [1600, 1066], materials: [1229, 1536],
   hands: [1025, 1536], lash: [1228, 1536], brow: [1229, 1536], package: [1152, 1536],
 };
 const dimensions = key => availablePhotos.has(key) && photoDimensions[key]
