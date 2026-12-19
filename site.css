@@ -216,19 +216,26 @@ main img { object-fit:contain; object-position:center; }
   .wordmark img { width:174px; height:auto; }
 }
 
-/* A continuous hero: the portrait merges softly into the sage copy area.
-   Keep the original image proportions and only fade its background edges. */
-.hero { position:relative; isolation:isolate; background:var(--sage); }
-.hero .hero-photo { position:relative; z-index:0; }
-.hero .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to right, transparent 83%, var(--sage) 100%); }
-.hero-text { position:relative; z-index:1; }
-@media(min-width:801px) {
-  .hero { grid-template-columns:clamp(300px,38vw,505px) minmax(0,1fr); }
-  .hero-text { margin-left:-40px; padding-left:clamp(54px,6vw,96px); }
-}
+/* A photographic hero: the copy is layered over the image itself.
+   A deep botanical overlay supports contrast without covering Marci's face. */
+.hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"copy"; min-height:clamp(590px,51vw,760px); overflow:hidden; background:#303d30; color:#fffdf8; }
+.hero .hero-photo { position:absolute; inset:0; z-index:0; width:100%; height:100%; margin:0; max-height:none; aspect-ratio:auto; align-self:stretch; overflow:hidden; background:#303d30; }
+.hero .hero-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 31%; }
+.hero .hero-photo::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(27,40,30,.94) 0%,rgba(37,50,38,.86) 29%,rgba(43,55,42,.54) 46%,rgba(43,55,42,.12) 69%,rgba(37,50,38,.16) 100%); }
+.hero-text { position:relative; z-index:1; align-self:stretch; min-width:0; max-width:680px; margin:0; padding:clamp(48px,7vw,104px) clamp(24px,5vw,80px); }
+.hero-text .kicker { color:#e1e7d9; }
+.hero-text h1 { max-width:12ch; }
+.hero-text > p:not(.kicker) { color:#f2f4eb; }
+.hero-text .button { background:#e1e7d9; color:#26392b; border-color:#e1e7d9; }
+.hero-text .button:hover { background:#f5f4e8; }
+.hero-text .actions a:not(.button) { color:#fffdf8; }
 @media(max-width:800px) {
-  .hero { grid-template-columns:minmax(0,1fr); }
-  .hero-text { padding-bottom:24px; }
-  .hero .hero-photo { margin-top:clamp(-150px,-28vw,-88px); align-self:start; }
-  .hero .hero-photo::after { background:linear-gradient(to bottom, var(--sage) 0%, var(--sage) 10%, transparent 31%); }
+  .hero { min-height:0; }
+  .hero .hero-photo img { height:auto; width:100%; object-fit:contain; object-position:top center; }
+  .hero .hero-photo::after { background:linear-gradient(to bottom,rgba(39,51,40,.10) 0%,rgba(39,51,40,.12) 22%,rgba(34,45,34,.62) 40%,rgba(30,42,32,.86) 64%,#303d30 98%); }
+  .hero-text { justify-content:flex-end; padding:clamp(240px,72vw,520px) 24px 38px; max-width:100%; gap:18px; }
+  .hero-text h1 { max-width:15ch; }
+}
+@media(max-width:380px) {
+  .hero-text { padding-inline:18px; }
 }
