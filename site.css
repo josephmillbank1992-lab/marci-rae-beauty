@@ -166,8 +166,8 @@ h3 { font-size:clamp(1.5rem,2.2vw,2rem); letter-spacing:-.045em; }
   .hero-text h1 { font-size:2.35rem; }
 }
 
-/* Preserve the actual composition of every client photograph.
-   Artwork sets the dimensions; containers never trim the image. */
+/* Preserve original portrait and training-photo proportions.
+   Treatment tiles use a consistent edge-to-edge 4:5 frame. */
 main img { object-fit:contain; object-position:center; }
 .hero { grid-template-columns:clamp(300px,34vw,505px) minmax(0,1fr); min-height:0; }
 .hero figure { align-self:center; aspect-ratio:auto; max-height:none; background:transparent; }
@@ -175,9 +175,9 @@ main img { object-fit:contain; object-position:center; }
 .hero-text { align-self:stretch; min-width:0; }
 .hero-text h1 { max-width:16ch; }
 .treatment-card .card-photo { aspect-ratio:4/5; background:var(--paper); }
-.treatment-card .card-photo img { width:100%; height:100%; object-fit:contain; object-position:center; }
+.treatment-card .card-photo img { width:100%; height:100%; object-fit:cover; object-position:center; }
 .photo-gallery figure { background:var(--paper); }
-.photo-gallery img { width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; object-position:center; }
+.photo-gallery img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:center; }
 .split figure, .split figure.portrait, .training-photos figure, .training-photos figure:first-child, .training-photos:has(> :only-child) figure {
   aspect-ratio:auto; max-height:none; background:transparent;
 }
